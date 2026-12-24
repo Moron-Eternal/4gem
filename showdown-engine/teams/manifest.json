@@ -69,6 +69,27 @@
       "name": "ND Ubers Offense",
       "format": "gen9nationaldexubers",
       "file": "ubers-01-nd-ubers-offense.txt"
+    },
+    {
+      "id": "10-swampert-rain-offense",
+      "squadNumber": 10,
+      "name": "Swampert Rain Offense",
+      "format": "gen9championsnationaldex",
+      "file": "10-swampert-rain-offense.txt"
+    },
+    {
+      "id": "11-mawile-grassy-bo",
+      "squadNumber": 11,
+      "name": "Mega Mawile Grassy BO",
+      "format": "gen9championsnationaldex",
+      "file": "11-mawile-grassy-bo.txt"
+    },
+    {
+      "id": "12-greninja-spikes-offense",
+      "squadNumber": 12,
+      "name": "Mega Greninja Spikes Offense",
+      "format": "gen9championsnationaldex",
+      "file": "12-greninja-spikes-offense.txt"
     }
   ]
 }

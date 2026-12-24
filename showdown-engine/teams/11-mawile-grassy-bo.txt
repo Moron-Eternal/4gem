@@ -1,0 +1,53 @@
+Rillaboom @ Choice Band
+Ability: Grassy Surge
+EVs: 16 HP / 32 Atk / 18 Spe
+Adamant Nature
+- Grassy Glide
+- Wood Hammer
+- Knock Off
+- U-turn
+
+Mawile @ Mawilite
+Ability: Intimidate
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Play Rough
+- Sucker Punch
+- Swords Dance
+- Knock Off
+
+Hawlucha @ Grassy Seed
+Ability: Unburden
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Swords Dance
+- Acrobatics
+- Close Combat
+- Taunt
+
+Volcarona @ Heavy-Duty Boots
+Ability: Flame Body
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Quiver Dance
+- Fiery Dance
+- Giga Drain
+- Morning Sun
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Stealth Rock
+- Mortal Spin
+- Earth Power
+- Power Gem
+
+Garganacl @ Leftovers
+Ability: Purifying Salt
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Salt Cure
+- Recover
+- Iron Defense
+- Body Press

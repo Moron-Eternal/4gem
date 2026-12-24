@@ -1,0 +1,53 @@
+Greninja @ Greninjite
+Ability: Protean
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Surf
+- Dark Pulse
+- Ice Beam
+- U-turn
+
+Meowscarada @ Heavy-Duty Boots
+Ability: Protean
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Spikes
+
+Iron Crown @ Assault Vest
+Ability: Quark Drive
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Tachyon Cutter
+- Psychic Noise
+- Focus Blast
+- Volt Switch
+
+Skeledirge @ Heavy-Duty Boots
+Ability: Unaware
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Torch Song
+- Hex
+- Will-O-Wisp
+- Slack Off
+
+Mamoswine @ Focus Sash
+Ability: Thick Fat
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- Icicle Crash
+- Ice Shard
+
+Enamorus @ Choice Scarf
+Ability: Contrary
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Earth Power
+- Mystical Fire
+- Healing Wish

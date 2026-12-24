@@ -1,0 +1,53 @@
+Pelipper @ Damp Rock
+Ability: Drizzle
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Hurricane
+- Weather Ball
+- U-turn
+- Roost
+
+Swampert @ Swampertite
+Ability: Damp
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Waterfall
+- Earthquake
+- Ice Punch
+- Flip Turn
+
+Archaludon @ Assault Vest
+Ability: Stamina
+EVs: 32 HP / 24 SpA / 10 SpD
+Modest Nature
+- Electro Shot
+- Draco Meteor
+- Flash Cannon
+- Body Press
+
+Barraskewda @ Choice Band
+Ability: Swift Swim
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Liquidation
+- Flip Turn
+- Close Combat
+- Aqua Jet
+
+Skarmory @ Rocky Helmet
+Ability: Sturdy
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Spikes
+- Roost
+- Body Press
+- Whirlwind
+
+Tapu Lele @ Choice Scarf
+Ability: Psychic Surge
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Psychic
+- Moonblast
+- Focus Blast
+- Psyshock
