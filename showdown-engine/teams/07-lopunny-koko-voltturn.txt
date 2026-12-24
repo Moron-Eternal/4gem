@@ -1,0 +1,53 @@
+Lopunny @ Lopunnite
+Ability: Limber
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Return
+- Close Combat
+- U-turn
+
+Tapu Koko @ Heavy-Duty Boots
+Ability: Electric Surge
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Thunderbolt
+- Dazzling Gleam
+- U-turn
+- Roost
+
+Pecharunt @ Heavy-Duty Boots
+Ability: Poison Puppeteer
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Malignant Chain
+- Hex
+- Parting Shot
+- Recover
+
+Clodsire @ Heavy-Duty Boots
+Ability: Unaware
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Stealth Rock
+- Earthquake
+- Toxic
+- Recover
+
+Iron Treads @ Assault Vest
+Ability: Quark Drive
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Rapid Spin
+- Knock Off
+
+Latios @ Soul Dew
+Ability: Levitate
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Roost

@@ -1,0 +1,53 @@
+Groudon @ Red Orb
+Ability: Drought
+EVs: 248 HP / 252 Atk / 8 SpD
+Adamant Nature
+- Stealth Rock
+- Precipice Blades
+- Heat Crash
+- Stone Edge
+
+Ho-Oh @ Heavy-Duty Boots
+Ability: Regenerator
+EVs: 248 HP / 208 Def / 52 SpD
+Impish Nature
+- Sacred Fire
+- Brave Bird
+- Whirlwind
+- Recover
+
+Arceus-Dark @ Dread Plate
+Ability: Multitype
+EVs: 248 HP / 8 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Judgment
+- Will-O-Wisp
+- Recover
+
+Zygarde @ Leftovers
+Ability: Power Construct
+EVs: 204 HP / 248 Def / 56 Spe
+Impish Nature
+- Coil
+- Thousand Arrows
+- Glare
+- Rest
+
+Zacian-Crowned @ Rusted Sword
+Ability: Intrepid Sword
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Swords Dance
+- Behemoth Blade
+- Play Rough
+- Wild Charge
+
+Marshadow @ Focus Sash
+Ability: Technician
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Spectral Thief
+- Close Combat
+- Shadow Sneak
+- Rock Tomb

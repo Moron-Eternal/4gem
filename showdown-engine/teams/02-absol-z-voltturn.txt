@@ -1,0 +1,53 @@
+Absol @ Absolite Z
+Ability: Justified
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Night Slash
+- Shadow Claw
+- Sucker Punch
+
+Zapdos @ Heavy-Duty Boots
+Ability: Static
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Volt Switch
+- Hurricane
+- Heat Wave
+- Roost
+
+Landorus-Therian @ Rocky Helmet
+Ability: Intimidate
+EVs: 32 HP / 32 Def / 2 Spe
+Impish Nature
+- Stealth Rock
+- Earthquake
+- U-turn
+- Taunt
+
+Ferrothorn @ Leftovers
+Ability: Iron Barbs
+EVs: 32 HP / 12 Def / 22 SpD
+Careful Nature
+- Spikes
+- Leech Seed
+- Power Whip
+- Knock Off
+
+Tapu Fini @ Leftovers
+Ability: Misty Surge
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Calm Mind
+- Surf
+- Moonblast
+- Taunt
+
+Cinderace @ Heavy-Duty Boots
+Ability: Libero
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Pyro Ball
+- U-turn
+- Court Change
+- Gunk Shot

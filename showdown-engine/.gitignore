@@ -1,0 +1,4 @@
+node_modules/
+wire.log
+credentials.json
+.env

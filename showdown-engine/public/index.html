@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimonCingus · Team Vault &amp; Battle Selector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192235;
+      --surface-hover: #1e2940;
+      --border: #26324a;
+      --border-strong: #364769;
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --mega: #c084fc;
+      --mega-soft: rgba(192, 132, 252, 0.15);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Header & Command Deck */
+    .deck {
+      background: linear-gradient(145deg, rgba(24, 33, 52, 0.96), rgba(15, 21, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .deck-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+    .dot.online {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .dot.offline {
+      background: var(--rose);
+      box-shadow: 0 0 8px var(--rose);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-armed {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #34d399;
+    }
+    .btn-armed:hover {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--emerald);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Armed Banner */
+    .armed-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .armed-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      margin-bottom: 2px;
+    }
+
+    .armed-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .armed-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .mode-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #a5b4fc;
+    }
+
+    /* Quick Challenge Strip */
+    .challenge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cmd-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    code.cmd {
+      background: #090d14;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+
+    .tab {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #c7d2fe;
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--text-dim); }
+
+    /* Team Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      position: relative;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .card.armed {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 10px 26px rgba(16, 185, 129, 0.12);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--surface) 45%);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .squad-num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .fmt-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      white-space: nowrap;
+    }
+    .fmt-badge.ubers {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .armed-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      white-space: nowrap;
+    }
+
+    /* 6-Mon Roster Grid inside Card */
+    .mon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mon-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-width: 0;
+    }
+    .mon-chip.is-mega {
+      border-color: rgba(192, 132, 252, 0.38);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.11), var(--surface-2));
+    }
+
+    .sprite-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .sprite-box img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .sprite-fallback {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .mon-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .mon-name {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .mon-item {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mon-chip.is-mega .mon-item { color: #d8b4fe; }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .card-actions-left { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Unique Dex Grid */
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .dex-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .dex-item .mon-name { font-size: 12.5px; }
+    .dex-item .mon-item { font-size: 11px; color: var(--text-dim); }
+
+    /* Modal Inspector */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .set-card {
+      background: #0e1421;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .set-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .set-title { font-weight: 700; font-size: 14px; }
+    .set-sub { font-size: 12px; color: var(--text-muted); }
+    .set-evs {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+    .move-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .move-pill {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111b2e;
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Toggle Switch */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle {
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      transition: background 0.15s ease;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.15s ease;
+    }
+    .toggle.on { background: var(--emerald); }
+    .toggle.on::after { transform: translateX(15px); }
+
+    /* Battles & Coaching */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 2px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -0.02em;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .tip-card {
+      background: linear-gradient(155deg, rgba(99, 102, 241, 0.08), var(--surface) 55%);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tip-card.strength {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.09), var(--surface) 55%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .tip-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
+    }
+    .tip-card.strength .tip-cat { color: #34d399; }
+    .tip-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .tip-detail { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .match-card.user-win {
+      border-left: 3px solid var(--emerald);
+    }
+    .match-card.simon-win {
+      border-left: 3px solid var(--accent);
+    }
+    .match-card.paused {
+      border-left: 3px solid var(--amber);
+    }
+    .match-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .match-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .outcome-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .outcome-badge.win { background: var(--emerald-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .outcome-badge.loss { background: var(--accent-soft); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.4); }
+    .outcome-badge.paused { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    .match-summary { font-size: 13px; color: var(--text); line-height: 1.5; }
+    .match-rosters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .roster-pill {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .match-tip {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+    .match-tip strong { color: #fbbf24; }
+
+    /* Live Calcdex (Mobile-First Showdex) */
+    .calc-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .calc-panel.open { display: flex; }
+
+    .calc-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .calc-topbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .calc-select, .calc-input {
+      background: #0d1320;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
+      min-width: 0;
+    }
+    .calc-select:focus, .calc-input:focus { border-color: var(--accent); }
+
+    .paste-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .paste-drawer.open { display: flex; }
+    .paste-drawer textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #090d14;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    .team-strips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .team-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+    .team-strip-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .roster-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .roster-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      min-width: 0;
+      transition: all 0.12s ease;
+    }
+    .roster-slot:hover { border-color: var(--border-strong); }
+    .roster-slot.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .roster-slot img { width: 34px; height: 34px; object-fit: contain; image-rendering: pixelated; }
+    .roster-slot span {
+      font-size: 10px;
+      font-weight: 600;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .speed-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .speed-banner.faster { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.09); }
+    .speed-banner.slower { border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.09); }
+    .speed-banner.tie { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.09); }
+
+    .speed-side { font-size: 13px; font-weight: 700; }
+    .speed-verdict {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+    }
+    .speed-banner.faster .speed-verdict { background: var(--emerald-soft); color: #34d399; }
+    .speed-banner.slower .speed-verdict { background: var(--rose-soft); color: #fda4af; }
+    .speed-banner.tie .speed-verdict { background: var(--amber-soft); color: #fcd34d; }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .results-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .results-col-head {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .calc-move-card {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+    .calc-move-card:active { transform: scale(0.99); }
+    .calc-move-card.tier-ohko {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.05));
+    }
+    .calc-move-card.tier-twohko {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.04));
+    }
+    .calc-move-card.tier-chip {
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    .calc-move-card.tier-immune, .calc-move-card.tier-status {
+      opacity: 0.72;
+    }
+
+    .calc-move-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .calc-move-name { font-size: 14px; font-weight: 700; }
+    .calc-move-pct {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .tier-ohko .calc-move-pct { color: #34d399; }
+    .tier-twohko .calc-move-pct { color: #fbbf24; }
+    .calc-move-ko { font-size: 12px; color: var(--text-muted); }
+
+    .field-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-toggle {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-toggle.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #c7d2fe;
+    }
+
+    .editors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .editor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .editor-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .boost-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .boost-box {
+      background: #0d1320;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .boost-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 3px;
+    }
+    .boost-controls button {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .team-strips { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .editors-grid { grid-template-columns: 1fr; }
+      .armed-bar { grid-template-columns: 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .mon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roster-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="deck">
+      <div class="deck-top">
+        <div class="brand">
+          <div class="brand-icon">⚔️</div>
+          <div>
+            <h1>SimonCingus Team Vault</h1>
+            <p>Pick any squad below to arm it live for your next Showdown challenge</p>
+          </div>
+        </div>
+        <div class="status-group">
+          <span class="pill" id="conn-pill">
+            <span class="dot" id="conn-dot"></span>
+            <span id="conn-text">Connecting...</span>
+          </span>
+          <label class="pill toggle-wrap" id="autoaccept-btn" title="Automatically accept incoming challenges from hopintherobot">
+            <span>Auto-Accept</span>
+            <span class="toggle on" id="autoaccept-toggle"></span>
+          </label>
+          <label class="pill toggle-wrap" id="pilotmode-btn" title="Toggle between Local Calc-AI (zero LLM usage) and Gem Chat Pilot">
+            <span id="pilotmode-label">⚡ Local Calc-AI</span>
+            <span class="toggle on" id="pilotmode-toggle"></span>
+          </label>
+          <button class="btn btn-sm" id="reconnect-btn" title="Refresh Showdown WebSocket login">↻ Reconnect</button>
+        </div>
+      </div>
+
+      <div class="armed-bar">
+        <div>
+          <div class="armed-label">Armed for Next Match</div>
+          <div class="armed-value" id="armed-readout">Loading...</div>
+        </div>
+        <div class="mode-actions">
+          <button class="btn btn-sm mode-btn" id="mode-random-older">🎲 Random Older</button>
+          <button class="btn btn-sm mode-btn" id="mode-latest">⚡ Latest Squad</button>
+        </div>
+      </div>
+
+      <div class="challenge-strip">
+        <div class="cmd-box">
+          <span>Quick Showdown command:</span>
+          <code class="cmd" id="challenge-cmd">/challenge SimonCingus, gen9championsnationaldex</code>
+          <button class="btn btn-sm" id="copy-cmd-btn">Copy</button>
+        </div>
+        <div id="battle-pill" style="font-weight:600; color:var(--text-muted);"></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="all">All Squads</button>
+        <button class="tab" data-tab="gen9championsnationaldex">Champions NatDex</button>
+        <button class="tab" data-tab="gen9nationaldexubers">ND Ubers</button>
+        <button class="tab" data-tab="dex">Unique Pokédex</button>
+        <button class="tab" data-tab="history">📊 Battles &amp; Coaching</button>
+        <button class="tab" data-tab="calcdex">📱 Live Calcdex</button>
+      </div>
+      <input class="search-input" id="search-input" type="search" placeholder="Search squad, Pokémon, item, move..." />
+    </div>
+
+    <div id="content"></div>
+
+    <!-- Dedicated Live Calcdex Panel (preserves input focus on mobile) -->
+    <section class="calc-panel" id="calcdex-root">
+      <div class="calc-topbar">
+        <div class="calc-topbar-group">
+          <label class="pill toggle-wrap" id="calc-autosync-btn">
+            <span>Live Battle Sync</span>
+            <span class="toggle on" id="calc-autosync-toggle"></span>
+          </label>
+          <span id="calc-sync-badge" style="font-size:12px; color:var(--text-muted); font-weight:600;">Manual Mode · Any Battle</span>
+        </div>
+        <div class="calc-topbar-group">
+          <select class="calc-select" id="calc-format-select" title="Stat / Format Mode">
+            <option value="gen9championsnationaldex">[Champions] NatDex (SP)</option>
+            <option value="gen9nationaldexubers">Standard EVs (0–252)</option>
+          </select>
+          <select class="calc-select" id="calc-foe-squad-select" title="Load one of SimonCingus's vaulted squads"></select>
+          <button class="btn btn-sm btn-primary" id="calc-paste-toggle">📋 Paste My Team</button>
+        </div>
+      </div>
+
+      <div class="paste-drawer" id="calc-paste-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong>Paste Your Showdown Team (Pokepaste)</strong>
+          <span style="font-size:12px; color:var(--text-muted);">Saved automatically so Live Calcdex knows your exact sets &amp; spreads</span>
+        </div>
+        <textarea id="calc-paste-input" placeholder="Paste your 6-Pokémon Showdown export here..."></textarea>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-sm" id="calc-paste-cancel">Cancel</button>
+          <button class="btn btn-sm btn-primary" id="calc-paste-save">Save &amp; Load Team</button>
+        </div>
+      </div>
+
+      <div class="team-strips">
+        <div class="team-strip">
+          <div class="team-strip-label">
+            <span>Your Team (Tap to Switch)</span>
+            <span id="calc-my-team-hint" style="color:var(--text-dim);"></span>
+          </div>
+          <div class="roster-bar" id="calc-my-roster"></div>
+        </div>
+        <div class="team-strip">
+          <div class="team-strip-label">
+            <span>Opponent Team (Tap to Switch)</span>
+            <span id="calc-foe-team-hint" style="color:var(--text-dim);"></span>
+          </div>
+          <div class="roster-bar" id="calc-foe-roster"></div>
+        </div>
+      </div>
+
+      <div class="speed-banner" id="calc-speed-banner">
+        <div class="speed-side" id="calc-speed-left">Your Speed: —</div>
+        <div class="speed-verdict" id="calc-speed-verdict">Calculating...</div>
+        <div class="speed-side" id="calc-speed-right">Foe Speed: —</div>
+      </div>
+
+      <div class="results-grid">
+        <div class="results-col">
+          <div class="results-col-head">
+            <span id="calc-out-title">Your Moves → Opponent</span>
+            <span style="font-size:11px; color:var(--text-dim);">Tap roll to copy</span>
+          </div>
+          <div id="calc-out-moves" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+        <div class="results-col">
+          <div class="results-col-head">
+            <span id="calc-in-title">Opponent Moves → You</span>
+            <span style="font-size:11px; color:var(--text-dim);">Threat check</span>
+          </div>
+          <div id="calc-in-moves" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+      </div>
+
+      <div class="field-bar" id="calc-field-bar">
+        <select class="calc-select" id="calc-weather">
+          <option value="none">Weather: None</option>
+          <option value="Sun">☀️ Sun</option>
+          <option value="Rain">🌧️ Rain</option>
+          <option value="Sand">🏜️ Sand</option>
+          <option value="Snow">❄️ Snow</option>
+        </select>
+        <select class="calc-select" id="calc-terrain">
+          <option value="none">Terrain: None</option>
+          <option value="Electric">⚡ Electric</option>
+          <option value="Grassy">🌿 Grassy</option>
+          <option value="Psychic">🔮 Psychic</option>
+          <option value="Misty">🌫️ Misty</option>
+        </select>
+        <button class="pill-toggle" data-field="oppSR">Foe Stealth Rock</button>
+        <button class="pill-toggle" data-field="ourSR">My Stealth Rock</button>
+        <button class="pill-toggle" data-field="ourReflect">My Reflect</button>
+        <button class="pill-toggle" data-field="ourLightScreen">My Light Screen</button>
+        <button class="pill-toggle" data-field="oppReflect">Foe Reflect</button>
+        <button class="pill-toggle" data-field="oppLightScreen">Foe Light Screen</button>
+        <button class="pill-toggle" data-field="isCrit">💥 Crit</button>
+      </div>
+
+      <div class="editors-grid">
+        <div class="editor-card" id="calc-editor-my"></div>
+        <div class="editor-card" id="calc-editor-foe"></div>
+      </div>
+    </section>
+
+    <datalist id="dl-species"></datalist>
+    <datalist id="dl-moves"></datalist>
+    <datalist id="dl-items"></datalist>
+    <datalist id="dl-abilities"></datalist>
+    <datalist id="dl-natures"></datalist>
+  </div>
+
+  <!-- Set Inspector Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Squad Inspector</h2>
+          <div id="modal-subtitle" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button class="btn btn-sm" id="modal-close">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn" id="modal-copy-paste">📋 Copy Pokepaste</button>
+        <button class="btn btn-primary" id="modal-arm-btn">⚔️ Use This Team Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      status: null,
+      teams: [],
+      championsUsedSpecies: [],
+      history: { stats: null, tips: [], matches: [] },
+      activeTab: 'all',
+      query: '',
+      inspectTeamId: null,
+    };
+
+    const SPRITE_OVERRIDES = {
+      'ogerpon-wellspring': 'ogerpon-wellspring',
+      'slowking-galar': 'slowking-galar',
+      'landorus-therian': 'landorus-therian',
+      'tornadus-therian': 'tornadus-therian',
+      'rotom-wash': 'rotom-wash',
+      'samurott-hisui': 'samurott-hisui',
+      'arceus-dark': 'arceus-dark',
+      'zacian-crowned': 'zacian-crowned',
+      'ho-oh': 'hooh',
+      'ting-lu': 'tinglu',
+      'chi-yu': 'chiyu',
+      'chien-pao': 'chienpao',
+      'wo-chien': 'wochien',
+      'jangmo-o': 'jangmoo',
+      'hakamo-o': 'hakamoo',
+      'kommo-o': 'kommoo',
+      'porygon-z': 'porygonz',
+    };
+
+    function spriteSlug(species) {
+      const lower = String(species || '').toLowerCase().trim();
+      if (SPRITE_OVERRIDES[lower]) return SPRITE_OVERRIDES[lower];
+      return lower.replace(/[^a-z0-9-]+/g, '').replace(/\s+/g, '');
+    }
+
+    function spriteUrl(species) {
+      return `https://play.pokemonshowdown.com/sprites/gen5/${spriteSlug(species)}.png`;
+    }
+
+    function isMegaItem(item) {
+      const s = String(item || '').toLowerCase();
+      return s.endsWith('ite') || s.endsWith('ite x') || s.endsWith('ite y') || s.endsWith('ite z') || s === 'red orb' || s === 'blue orb';
+    }
+
+    function formatLabel(fmt) {
+      if (fmt === 'gen9championsnationaldex') return '[Champions] NatDex';
+      if (fmt === 'gen9nationaldexubers') return 'ND Ubers';
+      return fmt;
+    }
+
+    function formatEvLine(evs, format) {
+      if (!evs) return '';
+      const labels = [
+        ['hp', 'HP'], ['atk', 'Atk'], ['def', 'Def'],
+        ['spa', 'SpA'], ['spd', 'SpD'], ['spe', 'Spe']
+      ];
+      const parts = labels.filter(([k]) => evs[k] > 0).map(([k, l]) => `${evs[k]} ${l}`);
+      const tag = format === 'gen9championsnationaldex' ? 'SP' : 'EVs';
+      return parts.length ? `${tag}: ${parts.join(' / ')}` : '';
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    async function copyText(text, label = 'Copied to clipboard!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(label);
+      }
+    }
+
+    async function api(method, url, body) {
+      const opts = { method, headers: {} };
+      if (body !== undefined) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      const raw = await res.text();
+      let data = null;
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        throw new Error(`HTTP ${res.status}: ${raw.slice(0, 120)}`);
+      }
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function getArmedTeam() {
+      const sel = state.status?.teamSelection;
+      if (!sel) return null;
+      if (sel.mode === 'specific' && sel.teamId) {
+        return state.teams.find((t) => t.id === sel.teamId) || null;
+      }
+      return null;
+    }
+
+    function updateChallengeCommand() {
+      const armed = getArmedTeam();
+      const fmt = armed ? armed.format : (state.activeTab === 'gen9nationaldexubers' ? 'gen9nationaldexubers' : 'gen9championsnationaldex');
+      document.getElementById('challenge-cmd').textContent = `/challenge SimonCingus, ${fmt}`;
+    }
+
+    function renderDeck() {
+      const st = state.status;
+      if (!st) return;
+
+      const dot = document.getElementById('conn-dot');
+      const txt = document.getElementById('conn-text');
+      if (st.connected && st.loggedIn) {
+        dot.className = 'dot online';
+        txt.textContent = `Online · ${st.username.replace(/^[^A-Za-z0-9]+/, '')}`;
+      } else {
+        dot.className = 'dot offline';
+        txt.textContent = st.connected ? 'Logging in...' : 'Disconnected';
+      }
+
+      const toggle = document.getElementById('autoaccept-toggle');
+      toggle.className = 'toggle' + (st.autoAccept ? ' on' : '');
+
+      const isLocalAi = (st.pilotMode || 'local-ai') === 'local-ai';
+      const pToggle = document.getElementById('pilotmode-toggle');
+      const pLabel = document.getElementById('pilotmode-label');
+      if (pToggle) pToggle.className = 'toggle' + (isLocalAi ? ' on' : '');
+      if (pLabel) pLabel.textContent = isLocalAi ? '⚡ Local Calc-AI' : '🧠 Gem Pilot';
+
+      const sel = st.teamSelection || { mode: 'latest', teamId: null };
+      const readout = document.getElementById('armed-readout');
+      const armedTeam = getArmedTeam();
+      if (sel.mode === 'specific' && armedTeam) {
+        readout.innerHTML = `🎯 ${esc(armedTeam.name)} <span class="fmt-badge ${armedTeam.format === 'gen9nationaldexubers' ? 'ubers' : ''}">${esc(formatLabel(armedTeam.format))}</span>`;
+      } else if (sel.mode === 'random-older') {
+        readout.innerHTML = `🎲 Random Older Squad <span class="armed-sub">(surprises you from past squads)</span>`;
+      } else {
+        const latest = [...state.teams].filter((t) => t.format === 'gen9championsnationaldex').slice(-1)[0];
+        readout.innerHTML = `⚡ Latest Squad <span class="armed-sub">${latest ? `(${esc(latest.name)})` : ''}</span>`;
+      }
+
+      document.getElementById('mode-random-older').classList.toggle('active', sel.mode === 'random-older');
+      document.getElementById('mode-latest').classList.toggle('active', sel.mode === 'latest');
+
+      const liveBattles = (st.activeBattles || []).filter((b) => !b.ended);
+      const bp = document.getElementById('battle-pill');
+      if (liveBattles.length) {
+        const b = liveBattles[0];
+        bp.innerHTML = `<span style="color:#34d399;">● Live Battle:</span> Turn ${b.turn} (${esc(b.format || b.roomId)})`;
+      } else if (st.lastAcceptedTeam) {
+        bp.textContent = `Last played: ${st.lastAcceptedTeam.name}`;
+      } else {
+        bp.textContent = `${st.vaultSummary?.totalTeams || state.teams.length} vaulted squads · ${st.vaultSummary?.championsUniqueSpeciesCount || 0} unique Champions mons`;
+      }
+
+      // Update tab labels
+      const champCount = state.teams.filter((t) => t.format === 'gen9championsnationaldex').length;
+      const ubersCount = state.teams.filter((t) => t.format === 'gen9nationaldexubers').length;
+      const matchCount = state.history?.matches?.length || 0;
+      document.querySelector('[data-tab="all"]').textContent = `All Squads (${state.teams.length})`;
+      document.querySelector('[data-tab="gen9championsnationaldex"]').textContent = `Champions NatDex (${champCount})`;
+      document.querySelector('[data-tab="gen9nationaldexubers"]').textContent = `ND Ubers (${ubersCount})`;
+      document.querySelector('[data-tab="dex"]').textContent = `Unique Pokédex (${state.championsUsedSpecies.length})`;
+      document.querySelector('[data-tab="history"]').textContent = `📊 Battles & Coaching (${matchCount})`;
+
+      updateChallengeCommand();
+    }
+
+    function renderMonChip(set) {
+      const mega = isMegaItem(set.item);
+      const initials = (set.species || '?').slice(0, 2).toUpperCase();
+      return `
+        <div class="mon-chip ${mega ? 'is-mega' : ''}" title="${esc(set.species)} @ ${esc(set.item || 'No Item')} · ${esc(set.ability)}">
+          <div class="sprite-box">
+            <img src="${spriteUrl(set.species)}" alt="${esc(set.species)}" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="sprite-fallback">${esc(initials)}</span>
+          </div>
+          <div class="mon-meta">
+            <div class="mon-name">${esc(set.species)}</div>
+            <div class="mon-item">${esc(set.item || 'No item')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContent() {
+      const container = document.getElementById('content');
+      const q = state.query.trim().toLowerCase();
+
+      if (state.activeTab === 'history') {
+        const stats = state.history?.stats || { totalMatches: 0, completedMatches: 0, userWins: 0, simonWins: 0 };
+        const tips = state.history?.tips || [];
+        const matches = (state.history?.matches || []).filter((m) => {
+          if (!q) return true;
+          const hay = [
+            `game ${m.gameNumber}`,
+            m.ourTeamName,
+            m.winner,
+            m.summary,
+            m.tip,
+            ...(m.opponentTeam || []),
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const avgTurns = matches.length
+          ? Math.round(matches.reduce((s, m) => s + (Number(m.turns) || 0), 0) / matches.length)
+          : 0;
+
+        container.innerHTML = `
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-label">Matches Logged</div>
+              <div class="stat-val">${stats.totalMatches}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Your Wins (hopintherobot)</div>
+              <div class="stat-val" style="color:#34d399;">${stats.userWins}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">SimonCingus Wins</div>
+              <div class="stat-val" style="color:#a5b4fc;">${stats.simonWins}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Avg Match Length</div>
+              <div class="stat-val">${avgTurns} turns</div>
+            </div>
+          </div>
+
+          <div class="section-title">🎯 Personalized Coaching Playbook</div>
+          <div class="tips-grid">
+            ${tips.map((t) => {
+              const isStrength = /crushing|strength/i.test(t.category || '');
+              return `
+                <div class="tip-card ${isStrength ? 'strength' : ''}">
+                  <div class="tip-cat">${esc(t.category)}</div>
+                  <div class="tip-title">${esc(t.title)}</div>
+                  <div class="tip-detail">${esc(t.detail)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="section-title">⚔️ Battle Log (${matches.length})</div>
+          ${!matches.length ? `<div class="empty">No battles match "${esc(state.query)}".</div>` : `
+            <div class="match-list">
+              ${matches.map((m) => {
+                const isUserWin = m.winner === 'hopintherobot';
+                const isPaused = m.winner === 'Paused';
+                const cardCls = isUserWin ? 'user-win' : isPaused ? 'paused' : 'simon-win';
+                const badgeCls = isUserWin ? 'win' : isPaused ? 'paused' : 'loss';
+                const badgeTxt = isUserWin ? '🏆 You Won' : isPaused ? '⏸ Paused' : 'SimonCingus Won';
+                const isUbers = m.format === 'gen9nationaldexubers';
+                const hasVaultTeam = m.ourTeamId && state.teams.some((t) => t.id === m.ourTeamId);
+                return `
+                  <article class="match-card ${cardCls}">
+                    <div class="match-head">
+                      <div class="match-meta">
+                        <span class="squad-num">GAME #${esc(m.gameNumber)}</span>
+                        <strong>vs ${esc(m.ourTeamName)}</strong>
+                        <span class="outcome-badge ${badgeCls}">${badgeTxt} · ${esc(m.score)}</span>
+                        <span class="fmt-badge ${isUbers ? 'ubers' : ''}">${esc(formatLabel(m.format))}</span>
+                      </div>
+                      <div class="match-meta" style="font-size:12px; color:var(--text-muted);">
+                        <span>${esc(m.turns)} turns · ${esc(m.date || '')}</span>
+                        ${hasVaultTeam ? `<button class="btn btn-sm" data-action="arm" data-id="${esc(m.ourTeamId)}">⚔️ Rematch Squad</button>` : ''}
+                      </div>
+                    </div>
+
+                    ${(m.opponentTeam && m.opponentTeam.length) ? `
+                      <div class="match-rosters">
+                        <span style="color:var(--text-dim); padding:3px 0;">Your squad:</span>
+                        ${m.opponentTeam.map((sp) => `<span class="roster-pill">${esc(sp)}</span>`).join('')}
+                      </div>
+                    ` : ''}
+
+                    <div class="match-summary">${esc(m.summary)}</div>
+                    ${m.tip ? `<div class="match-tip"><strong>Coaching Tip:</strong> ${esc(m.tip)}</div>` : ''}
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `}
+        `;
+        return;
+      }
+
+      if (state.activeTab === 'dex') {
+        // Build debut lookup
+        const debutMap = new Map();
+        for (const t of state.teams) {
+          if (t.format !== 'gen9championsnationaldex') continue;
+          for (const sp of t.pokemon) {
+            if (!debutMap.has(sp)) debutMap.set(sp, `#${t.squadNumber} ${t.name}`);
+          }
+        }
+        const filtered = state.championsUsedSpecies.filter((sp) => {
+          if (!q) return true;
+          return sp.toLowerCase().includes(q) || (debutMap.get(sp) || '').toLowerCase().includes(q);
+        });
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty">No Pokémon match "${esc(state.query)}".</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="dex-grid">
+            ${filtered.map((sp) => `
+              <div class="dex-item">
+                <div class="sprite-box">
+                  <img src="${spriteUrl(sp)}" alt="${esc(sp)}" loading="lazy"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="sprite-fallback">${esc(sp.slice(0, 2).toUpperCase())}</span>
+                </div>
+                <div class="mon-meta">
+                  <div class="mon-name">${esc(sp)}</div>
+                  <div class="mon-item">${esc(debutMap.get(sp) || '')}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const sel = state.status?.teamSelection || {};
+      const filtered = state.teams.filter((t) => {
+        if (state.activeTab !== 'all' && t.format !== state.activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          t.name,
+          t.id,
+          formatLabel(t.format),
+          ...(t.pokemon || []),
+          ...(t.sets || []).flatMap((s) => [s.item, s.ability, ...(s.moves || [])]),
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty">No squads match "${esc(state.query)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid">${filtered.map((t) => {
+        const isArmed = sel.mode === 'specific' && sel.teamId === t.id;
+        const isUbers = t.format === 'gen9nationaldexubers';
+        const badgeLabel = isUbers ? `UBERS #${t.squadNumber}` : `SQUAD #${t.squadNumber}`;
+        return `
+          <article class="card ${isArmed ? 'armed' : ''}" data-team-id="${esc(t.id)}">
+            <div class="card-head">
+              <div class="card-title-row">
+                <span class="squad-num">${esc(badgeLabel)}</span>
+                <h2 class="card-title">${esc(t.name)}</h2>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+                ${isArmed ? '<span class="armed-tag">✓ ARMED</span>' : ''}
+                <span class="fmt-badge ${isUbers ? 'ubers' : ''}">${esc(formatLabel(t.format))}</span>
+              </div>
+            </div>
+
+            <div class="mon-grid">
+              ${(t.sets || []).map(renderMonChip).join('')}
+            </div>
+
+            <div class="card-actions">
+              <div class="card-actions-left">
+                <button class="btn btn-sm" data-action="inspect" data-id="${esc(t.id)}">🔍 Inspect Sets</button>
+                <button class="btn btn-sm" data-action="copy" data-id="${esc(t.id)}">📋 Pokepaste</button>
+              </div>
+              <button class="btn btn-sm ${isArmed ? 'btn-armed' : 'btn-primary'}" data-action="arm" data-id="${esc(t.id)}">
+                ${isArmed ? '✓ Armed for Next Match' : '⚔️ Use This Team'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function openModal(teamId) {
+      const team = state.teams.find((t) => t.id === teamId);
+      if (!team) return;
+      state.inspectTeamId = teamId;
+      document.getElementById('modal-title').textContent = `${team.name}`;
+      document.getElementById('modal-subtitle').textContent = `${formatLabel(team.format)} · Squad #${team.squadNumber}`;
+
+      const body = document.getElementById('modal-body');
+      body.innerHTML = (team.sets || []).map((s) => `
+        <div class="set-card">
+          <div class="set-top">
+            <div class="sprite-box" style="width:44px; height:44px;">
+              <img src="${spriteUrl(s.species)}" alt="${esc(s.species)}" style="width:44px; height:44px;"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="sprite-fallback">${esc((s.species || '?').slice(0, 2).toUpperCase())}</span>
+            </div>
+            <div style="min-width:0;">
+              <div class="set-title">${esc(s.species)} <span style="color:var(--text-muted); font-weight:500;">@ ${esc(s.item || 'No Item')}</span></div>
+              <div class="set-sub">${esc(s.ability || '—')} · ${esc(s.nature || 'Serious')} Nature</div>
+            </div>
+          </div>
+          ${formatEvLine(s.evs, team.format) ? `<div class="set-evs">${esc(formatEvLine(s.evs, team.format))}</div>` : ''}
+          <div class="move-list">
+            ${(s.moves || []).map((m) => `<div class="move-pill">${esc(m)}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const sel = state.status?.teamSelection || {};
+      const isArmed = sel.mode === 'specific' && sel.teamId === team.id;
+      const armBtn = document.getElementById('modal-arm-btn');
+      armBtn.className = 'btn ' + (isArmed ? 'btn-armed' : 'btn-primary');
+      armBtn.textContent = isArmed ? '✓ Already Armed' : '⚔️ Use This Team Next';
+
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      state.inspectTeamId = null;
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    async function setTeamConfig(payload, toastMsg) {
+      try {
+        const res = await api('POST', './config', payload);
+        if (state.status) {
+          state.status.autoAccept = res.autoAccept;
+          state.status.pilotMode = res.pilotMode;
+          state.status.teamSelection = res.teamSelection;
+        }
+        renderDeck();
+        renderContent();
+        if (state.inspectTeamId) openModal(state.inspectTeamId);
+        showToast(toastMsg);
+      } catch (err) {
+        showToast(`Error: ${err.message}`);
+      }
+    }
+
+    async function refreshData() {
+      try {
+        const [st, tm, hist] = await Promise.all([
+          api('GET', './status'),
+          api('GET', './teams'),
+          api('GET', './history').catch(() => ({ stats: null, tips: [], matches: [] })),
+        ]);
+        state.status = st;
+        state.teams = tm.teams || [];
+        state.championsUsedSpecies = tm.championsUsedSpecies || [];
+        state.history = hist || { stats: null, tips: [], matches: [] };
+        renderDeck();
+        renderContent();
+      } catch (err) {
+        document.getElementById('conn-dot').className = 'dot offline';
+        document.getElementById('conn-text').textContent = 'Engine unreachable';
+      }
+    }
+
+    async function pollStatus() {
+      if (document.visibilityState === 'hidden') return;
+      try {
+        const st = await api('GET', './status');
+        const prevCount = state.teams.length;
+        const prevEnded = (state.status?.activeBattles || []).filter((b) => b.ended).length;
+        const nowEnded = (st.activeBattles || []).filter((b) => b.ended).length;
+        state.status = st;
+        if ((st.vaultSummary?.totalTeams || 0) !== prevCount || nowEnded !== prevEnded) {
+          await refreshData();
+          return;
+        }
+        renderDeck();
+        renderContent();
+      } catch {
+        document.getElementById('conn-dot').className = 'dot offline';
+        document.getElementById('conn-text').textContent = 'Engine unreachable';
+      }
+    }
+
+    // Event wiring
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
+      const isCalc = state.activeTab === 'calcdex';
+      document.getElementById('content').style.display = isCalc ? 'none' : '';
+      document.getElementById('search-input').style.display = isCalc ? 'none' : '';
+      document.getElementById('calcdex-root').classList.toggle('open', isCalc);
+      updateChallengeCommand();
+      if (isCalc) {
+        initCalcdexOnce();
+      } else {
+        renderContent();
+      }
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderContent();
+    });
+
+    document.getElementById('content').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const team = state.teams.find((t) => t.id === id);
+      if (!team) return;
+
+      if (action === 'arm') {
+        setTeamConfig(
+          { mode: 'specific', teamId: team.id, autoAccept: true },
+          `Armed "${team.name}"! Challenge SimonCingus on Showdown.`
+        );
+      } else if (action === 'inspect') {
+        openModal(team.id);
+      } else if (action === 'copy') {
+        copyText(team.paste, `Copied Pokepaste for "${team.name}"!`);
+      }
+    });
+
+    document.getElementById('mode-random-older').addEventListener('click', () => {
+      setTeamConfig({ mode: 'random-older', teamId: null }, 'Armed: Random Older Squad!');
+    });
+
+    document.getElementById('mode-latest').addEventListener('click', () => {
+      setTeamConfig({ mode: 'latest', teamId: null }, 'Armed: Latest Squad!');
+    });
+
+    document.getElementById('autoaccept-btn').addEventListener('click', () => {
+      const next = !(state.status?.autoAccept);
+      setTeamConfig({ autoAccept: next }, `Auto-Accept turned ${next ? 'ON' : 'OFF'}`);
+    });
+
+    document.getElementById('pilotmode-btn').addEventListener('click', () => {
+      const isLocal = (state.status?.pilotMode || 'local-ai') === 'local-ai';
+      const nextMode = isLocal ? 'manual' : 'local-ai';
+      setTeamConfig(
+        { pilotMode: nextMode },
+        nextMode === 'local-ai'
+          ? '⚡ Local Calc-AI ON (zero LLM usage!)'
+          : '🧠 Gem Chat Pilot ON (ping Gem in chat to play!)'
+      );
+    });
+
+    document.getElementById('reconnect-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('reconnect-btn');
+      btn.disabled = true;
+      btn.textContent = '↻ Reconnecting...';
+      try {
+        await api('POST', './reconnect', {});
+        await refreshData();
+        showToast('SimonCingus reconnected to Pokémon Showdown!');
+      } catch (err) {
+        showToast(`Reconnect failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '↻ Reconnect';
+      }
+    });
+
+    document.getElementById('copy-cmd-btn').addEventListener('click', () => {
+      const cmd = document.getElementById('challenge-cmd').textContent;
+      copyText(cmd, `Copied "${cmd}"!`);
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('modal-copy-paste').addEventListener('click', () => {
+      const team = state.teams.find((t) => t.id === state.inspectTeamId);
+      if (team) copyText(team.paste, `Copied Pokepaste for "${team.name}"!`);
+    });
+
+    document.getElementById('modal-arm-btn').addEventListener('click', () => {
+      const team = state.teams.find((t) => t.id === state.inspectTeamId);
+      if (!team) return;
+      setTeamConfig(
+        { mode: 'specific', teamId: team.id, autoAccept: true },
+        `Armed "${team.name}"! Ready for your Showdown challenge.`
+      );
+    });
+
+    // =========================================================================
+    // LIVE CALCDEX (Mobile-First Showdex)
+    // =========================================================================
+    const calcState = {
+      initialized: false,
+      metaLoaded: false,
+      autoSync: true,
+      format: 'gen9championsnationaldex',
+      myTeam: [
+        {
+          species: 'Zamazenta-Crowned',
+          item: 'Rusted Shield',
+          ability: 'Dauntless Shield',
+          nature: 'Impish',
+          evs: { hp: 32, def: 32, spe: 2 },
+          moves: ['Iron Defense', 'Body Press', 'Behemoth Bash', 'Stone Edge'],
+          hpPct: 100,
+          status: '',
+          boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+        },
+      ],
+      foeTeam: [],
+      myIdx: 0,
+      foeIdx: 0,
+      my: null,
+      foe: null,
+      field: {
+        weather: 'none',
+        terrain: 'none',
+        ourSR: false,
+        oppSR: false,
+        ourReflect: false,
+        ourLightScreen: false,
+        oppReflect: false,
+        oppLightScreen: false,
+        isCrit: false,
+      },
+      lastLiveKey: '',
+      calcTimer: null,
+    };
+
+    function cloneMon(m) {
+      return {
+        species: m.species || 'Pikachu',
+        item: m.item || '',
+        ability: m.ability || '',
+        nature: m.nature || 'Serious',
+        evs: {
+          hp: Number(m.evs?.hp) || 0,
+          atk: Number(m.evs?.atk) || 0,
+          def: Number(m.evs?.def) || 0,
+          spa: Number(m.evs?.spa) || 0,
+          spd: Number(m.evs?.spd) || 0,
+          spe: Number(m.evs?.spe) || 0,
+        },
+        moves: [
+          m.moves?.[0] || '',
+          m.moves?.[1] || '',
+          m.moves?.[2] || '',
+          m.moves?.[3] || '',
+        ],
+        hpPct: m.hpPct !== undefined ? Number(m.hpPct) : 100,
+        status: m.status || '',
+        boosts: {
+          atk: Number(m.boosts?.atk) || 0,
+          def: Number(m.boosts?.def) || 0,
+          spa: Number(m.boosts?.spa) || 0,
+          spd: Number(m.boosts?.spd) || 0,
+          spe: Number(m.boosts?.spe) || 0,
+        },
+      };
+    }
+
+    function fillDatalist(id, items) {
+      const el = document.getElementById(id);
+      if (!el || el.children.length) return;
+      el.innerHTML = items.map((v) => `<option value="${esc(v)}"></option>`).join('');
+    }
+
+    function populateFoeSquadSelect() {
+      const sel = document.getElementById('calc-foe-squad-select');
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML =
+        `<option value="">Opponent Squad: Select Vault Team...</option>` +
+        state.teams
+          .map((t) => `<option value="${esc(t.id)}">${esc(t.name)} (${esc(formatLabel(t.format))})</option>`)
+          .join('');
+      if (cur && state.teams.some((t) => t.id === cur)) sel.value = cur;
+    }
+
+    function loadFoeSquadById(teamId) {
+      const found = state.teams.find((t) => t.id === teamId);
+      if (!found || !found.sets?.length) return;
+      calcState.foeTeam = found.sets.map(cloneMon);
+      calcState.foeIdx = 0;
+      calcState.foe = cloneMon(calcState.foeTeam[0]);
+      document.getElementById('calc-foe-team-hint').textContent = found.name;
+      renderCalcRosters();
+      renderCalcEditors();
+      scheduleCalc();
+    }
+
+    function renderCalcRosters() {
+      const myEl = document.getElementById('calc-my-roster');
+      const foeEl = document.getElementById('calc-foe-roster');
+      myEl.innerHTML = calcState.myTeam
+        .map(
+          (m, idx) => `
+            <button class="roster-slot ${idx === calcState.myIdx ? 'active' : ''}" data-side="my" data-idx="${idx}" title="${esc(m.species)}">
+              <img src="${spriteUrl(m.species)}" alt="${esc(m.species)}" loading="lazy" />
+              <span>${esc(m.species.split('-')[0])}</span>
+            </button>
+          `
+        )
+        .join('');
+      foeEl.innerHTML = calcState.foeTeam
+        .map(
+          (m, idx) => `
+            <button class="roster-slot ${idx === calcState.foeIdx ? 'active' : ''}" data-side="foe" data-idx="${idx}" title="${esc(m.species)}">
+              <img src="${spriteUrl(m.species)}" alt="${esc(m.species)}" loading="lazy" />
+              <span>${esc(m.species.split('-')[0])}</span>
+            </button>
+          `
+        )
+        .join('');
+    }
+
+    function renderSingleEditor(side, mon, title) {
+      const el = document.getElementById(side === 'my' ? 'calc-editor-my' : 'calc-editor-foe');
+      const isSp = calcState.format === 'gen9championsnationaldex';
+      const evMax = isSp ? 32 : 252;
+      const statKeys = [
+        ['atk', 'Atk'], ['def', 'Def'], ['spa', 'SpA'], ['spd', 'SpD'], ['spe', 'Spe'],
+      ];
+      el.innerHTML = `
+        <div class="editor-head">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <div class="sprite-box" style="width:40px; height:40px;">
+              <img src="${spriteUrl(mon.species)}" alt="${esc(mon.species)}" style="width:40px; height:40px;" />
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:14px;">${esc(title)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">HP: <strong id="hp-label-${side}">${mon.hpPct}%</strong></div>
+            </div>
+          </div>
+          <select class="calc-select" data-side="${side}" data-prop="status" style="padding:5px 8px; font-size:12px;">
+            <option value="" ${!mon.status ? 'selected' : ''}>Healthy</option>
+            <option value="brn" ${mon.status === 'brn' ? 'selected' : ''}>Burn</option>
+            <option value="par" ${mon.status === 'par' ? 'selected' : ''}>Para</option>
+            <option value="psn" ${mon.status === 'psn' ? 'selected' : ''}>Poison</option>
+            <option value="tox" ${mon.status === 'tox' ? 'selected' : ''}>Toxic</option>
+          </select>
+        </div>
+
+        <input type="range" min="1" max="100" value="${mon.hpPct}" data-side="${side}" data-prop="hpPct" style="width:100%; accent-color:var(--emerald);" />
+
+        <div class="editor-grid-2">
+          <label class="field-label">Pokémon
+            <input class="calc-input" list="dl-species" data-side="${side}" data-prop="species" value="${esc(mon.species)}" />
+          </label>
+          <label class="field-label">Item
+            <input class="calc-input" list="dl-items" data-side="${side}" data-prop="item" value="${esc(mon.item)}" placeholder="None" />
+          </label>
+          <label class="field-label">Ability
+            <input class="calc-input" list="dl-abilities" data-side="${side}" data-prop="ability" value="${esc(mon.ability)}" placeholder="Ability" />
+          </label>
+          <label class="field-label">Nature
+            <input class="calc-input" list="dl-natures" data-side="${side}" data-prop="nature" value="${esc(mon.nature)}" />
+          </label>
+        </div>
+
+        <div class="editor-grid-2">
+          ${[0, 1, 2, 3]
+            .map(
+              (i) => `
+              <label class="field-label">Move ${i + 1}
+                <input class="calc-input" list="dl-moves" data-side="${side}" data-move-idx="${i}" value="${esc(mon.moves[i] || '')}" placeholder="Move ${i + 1}" />
+              </label>
+            `
+            )
+            .join('')}
+        </div>
+
+        <div>
+          <div style="font-size:11px; font-weight:600; color:var(--text-muted); margin-bottom:5px;">Stat Boosts</div>
+          <div class="boost-row">
+            ${statKeys
+              .map(([k, lbl]) => {
+                const v = mon.boosts[k] || 0;
+                const txt = v > 0 ? `+${v}` : `${v}`;
+                return `
+                  <div class="boost-box">
+                    <div style="color:var(--text-muted); font-weight:700;">${lbl}</div>
+                    <div style="font-weight:800; color:${v > 0 ? '#34d399' : v < 0 ? '#fda4af' : 'var(--text)'};">${txt}</div>
+                    <div class="boost-controls">
+                      <button type="button" data-boost-side="${side}" data-boost-stat="${k}" data-boost-delta="-1">−</button>
+                      <button type="button" data-boost-side="${side}" data-boost-stat="${k}" data-boost-delta="1">+</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+
+        <details>
+          <summary style="cursor:pointer; font-size:12px; color:var(--text-muted); font-weight:600;">Edit ${isSp ? 'Champions Stat Points (0–32)' : 'EVs (0–252)'}</summary>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:8px;">
+            ${[
+              ['hp', 'HP'], ['atk', 'Atk'], ['def', 'Def'], ['spa', 'SpA'], ['spd', 'SpD'], ['spe', 'Spe'],
+            ]
+              .map(
+                ([k, lbl]) => `
+                <label class="field-label">${lbl}
+                  <input class="calc-input" type="number" min="0" max="${evMax}" data-side="${side}" data-ev="${k}" value="${mon.evs[k] || 0}" />
+                </label>
+              `
+              )
+              .join('')}
+          </div>
+        </details>
+      `;
+    }
+
+    function renderCalcEditors() {
+      if (!calcState.my || !calcState.foe) return;
+      renderSingleEditor('my', calcState.my, 'Your Pokémon');
+      renderSingleEditor('foe', calcState.foe, 'Opponent Pokémon');
+    }
+
+    function renderMoveCards(containerId, moves) {
+      const el = document.getElementById(containerId);
+      if (!moves || !moves.length) {
+        el.innerHTML = `<div style="font-size:12px; color:var(--text-dim); padding:8px 0;">Enter moves below to calculate damage rolls.</div>`;
+        return;
+      }
+      el.innerHTML = moves
+        .map(
+          (m) => `
+            <div class="calc-move-card tier-${esc(m.tier)}" data-copy-desc="${esc(m.desc)}" title="Tap to copy full Smogon calc">
+              <div class="calc-move-top">
+                <span class="calc-move-name">${esc(m.move)} <span style="font-size:11px; color:var(--text-muted); font-weight:500;">(${esc(m.type)})</span></span>
+                <span class="calc-move-pct">${m.category === 'Status' ? 'Status' : `${m.minPct}% – ${m.maxPct}%`}</span>
+              </div>
+              <div class="calc-move-ko">${esc(m.koText)}</div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    async function runCalcNow() {
+      if (!calcState.my || !calcState.foe) return;
+      try {
+        const res = await api('POST', './calc', {
+          format: calcState.format,
+          attacker: calcState.my,
+          defender: calcState.foe,
+          field: calcState.field,
+        });
+        document.getElementById('calc-out-title').textContent = `${res.attacker.species} → ${res.defender.species}`;
+        document.getElementById('calc-in-title').textContent = `${res.defender.species} → ${res.attacker.species}`;
+        renderMoveCards('calc-out-moves', res.outgoing);
+        renderMoveCards('calc-in-moves', res.incoming);
+
+        const sb = document.getElementById('calc-speed-banner');
+        sb.className = `speed-banner ${res.speedVerdict}`;
+        document.getElementById('calc-speed-left').textContent = `${res.attacker.species}: ${res.attacker.effectiveSpeed} Spe`;
+        document.getElementById('calc-speed-right').textContent = `${res.defender.species}: ${res.defender.effectiveSpeed} Spe`;
+        document.getElementById('calc-speed-verdict').textContent =
+          res.speedVerdict === 'faster'
+            ? '⚡ You Outspeed!'
+            : res.speedVerdict === 'slower'
+            ? '⚠️ Foe Outspeeds'
+            : '⚖️ Speed Tie';
+      } catch (err) {
+        document.getElementById('calc-speed-verdict').textContent = `Calc error`;
+      }
+    }
+
+    function scheduleCalc() {
+      clearTimeout(calcState.calcTimer);
+      calcState.calcTimer = setTimeout(runCalcNow, 120);
+    }
+
+    function syncFieldButtonsUI() {
+      document.getElementById('calc-weather').value = calcState.field.weather || 'none';
+      document.getElementById('calc-terrain').value = calcState.field.terrain || 'none';
+      document.querySelectorAll('#calc-field-bar .pill-toggle').forEach((btn) => {
+        btn.classList.toggle('on', Boolean(calcState.field[btn.dataset.field]));
+      });
+    }
+
+    async function syncLiveBattleToCalc() {
+      if (!calcState.autoSync || state.activeTab !== 'calcdex') return;
+      try {
+        const live = await api('GET', './calc/live');
+        const badge = document.getElementById('calc-sync-badge');
+        if (!live.active || !live.myActive || !live.foeActive) {
+          badge.textContent = 'Manual Mode · Ready for Any Battle';
+          return;
+        }
+        badge.innerHTML = `<span style="color:#34d399;">● Synced:</span> Turn ${live.turn} (${esc(live.formatName || live.format)})`;
+
+        const liveKey = JSON.stringify({
+          room: live.roomId,
+          turn: live.turn,
+          my: [live.myActive.species, live.myActive.hpPct, live.myActive.status, live.myActive.boosts],
+          foe: [live.foeActive.species, live.foeActive.hpPct, live.foeActive.status, live.foeActive.boosts],
+          field: live.field,
+        });
+        if (liveKey === calcState.lastLiveKey) return;
+        calcState.lastLiveKey = liveKey;
+
+        // Match user's active mon against their saved Pokepaste
+        const myMatchIdx = calcState.myTeam.findIndex(
+          (m) => m.species.toLowerCase().split('-')[0] === live.myActive.species.toLowerCase().split('-')[0]
+        );
+        if (myMatchIdx >= 0) {
+          calcState.myIdx = myMatchIdx;
+          calcState.my = cloneMon(calcState.myTeam[myMatchIdx]);
+        } else if (!calcState.my) {
+          calcState.my = cloneMon(calcState.myTeam[0]);
+        }
+        calcState.my.species = live.myActive.species;
+        calcState.my.hpPct = Math.max(1, Math.round(live.myActive.hpPct || 100));
+        calcState.my.status = live.myActive.status || '';
+        calcState.my.boosts = { ...calcState.my.boosts, ...(live.myActive.boosts || {}) };
+
+        // Load foe team from vault if matched
+        if (live.foeTeamId && state.teams.some((t) => t.id === live.foeTeamId)) {
+          const vt = state.teams.find((t) => t.id === live.foeTeamId);
+          calcState.foeTeam = vt.sets.map(cloneMon);
+          document.getElementById('calc-foe-squad-select').value = vt.id;
+          document.getElementById('calc-foe-team-hint').textContent = vt.name;
+        }
+        const foeMatchIdx = calcState.foeTeam.findIndex(
+          (m) => m.species.toLowerCase().split('-')[0] === live.foeActive.species.toLowerCase().split('-')[0]
+        );
+        if (foeMatchIdx >= 0) {
+          calcState.foeIdx = foeMatchIdx;
+          calcState.foe = cloneMon(calcState.foeTeam[foeMatchIdx]);
+        }
+        if (calcState.foe) {
+          calcState.foe.species = live.foeActive.species;
+          calcState.foe.hpPct = Math.max(1, Math.round(live.foeActive.hpPct || 100));
+          calcState.foe.status = live.foeActive.status || '';
+          calcState.foe.boosts = { ...calcState.foe.boosts, ...(live.foeActive.boosts || {}) };
+        }
+
+        // Sync weather/terrain/hazards
+        const wMap = { SunnyDay: 'Sun', RainDance: 'Rain', Sandstorm: 'Sand', Snow: 'Snow', Snowscape: 'Snow' };
+        const tMap = { 'Electric Terrain': 'Electric', 'Grassy Terrain': 'Grassy', 'Psychic Terrain': 'Psychic', 'Misty Terrain': 'Misty' };
+        calcState.field.weather = wMap[live.field.weather] || 'none';
+        calcState.field.terrain = tMap[live.field.terrain] || 'none';
+        calcState.field.ourSR = Boolean(live.field.ourSR);
+        calcState.field.oppSR = Boolean(live.field.oppSR);
+        calcState.field.ourReflect = Boolean(live.field.ourReflect);
+        calcState.field.ourLightScreen = Boolean(live.field.ourLightScreen);
+        calcState.field.oppReflect = Boolean(live.field.oppReflect);
+        calcState.field.oppLightScreen = Boolean(live.field.oppLightScreen);
+
+        syncFieldButtonsUI();
+        renderCalcRosters();
+        renderCalcEditors();
+        runCalcNow();
+      } catch {
+        // ignore transient errors
+      }
+    }
+
+    async function initCalcdexOnce() {
+      populateFoeSquadSelect();
+      if (!calcState.initialized) {
+        calcState.initialized = true;
+        try {
+          const [meta, userTeam] = await Promise.all([
+            api('GET', './calc/meta'),
+            api('GET', './calc/user-team'),
+          ]);
+          fillDatalist('dl-species', meta.species || []);
+          fillDatalist('dl-moves', meta.moves || []);
+          fillDatalist('dl-items', meta.items || []);
+          fillDatalist('dl-abilities', meta.abilities || []);
+          fillDatalist('dl-natures', meta.natures || []);
+          calcState.metaLoaded = true;
+
+          if (userTeam?.sets?.length) {
+            calcState.myTeam = userTeam.sets.map(cloneMon);
+            document.getElementById('calc-paste-input').value = userTeam.paste || '';
+            document.getElementById('calc-my-team-hint').textContent = `${calcState.myTeam.length} saved`;
+          } else {
+            document.getElementById('calc-my-team-hint').textContent = 'Default (paste yours above!)';
+          }
+        } catch {
+          // fallback to defaults
+        }
+
+        calcState.my = cloneMon(calcState.myTeam[0]);
+        const defaultFoe =
+          getArmedTeam() ||
+          state.teams.find((t) => t.id === '05-delphox-sand') ||
+          state.teams[0];
+        if (defaultFoe) {
+          document.getElementById('calc-foe-squad-select').value = defaultFoe.id;
+          loadFoeSquadById(defaultFoe.id);
+        } else {
+          renderCalcRosters();
+          renderCalcEditors();
+          runCalcNow();
+        }
+      }
+      syncLiveBattleToCalc();
+    }
+
+    // Calcdex Event Listeners
+    document.getElementById('calc-autosync-btn').addEventListener('click', () => {
+      calcState.autoSync = !calcState.autoSync;
+      document.getElementById('calc-autosync-toggle').className = 'toggle' + (calcState.autoSync ? ' on' : '');
+      if (calcState.autoSync) {
+        calcState.lastLiveKey = '';
+        syncLiveBattleToCalc();
+      } else {
+        document.getElementById('calc-sync-badge').textContent = 'Manual Mode · Auto-Sync Paused';
+      }
+    });
+
+    document.getElementById('calc-format-select').addEventListener('change', (e) => {
+      calcState.format = e.target.value;
+      renderCalcEditors();
+      scheduleCalc();
+    });
+
+    document.getElementById('calc-foe-squad-select').addEventListener('change', (e) => {
+      if (e.target.value) loadFoeSquadById(e.target.value);
+    });
+
+    document.getElementById('calc-paste-toggle').addEventListener('click', () => {
+      document.getElementById('calc-paste-drawer').classList.toggle('open');
+    });
+    document.getElementById('calc-paste-cancel').addEventListener('click', () => {
+      document.getElementById('calc-paste-drawer').classList.remove('open');
+    });
+    document.getElementById('calc-paste-save').addEventListener('click', async () => {
+      const paste = document.getElementById('calc-paste-input').value.trim();
+      if (!paste) return showToast('Paste your team first!');
+      try {
+        const res = await api('POST', './calc/user-team', { paste });
+        if (!res.sets || !res.sets.length) return showToast('Could not parse any Pokémon from paste.');
+        calcState.myTeam = res.sets.map(cloneMon);
+        calcState.myIdx = 0;
+        calcState.my = cloneMon(calcState.myTeam[0]);
+        document.getElementById('calc-my-team-hint').textContent = `${calcState.myTeam.length} saved`;
+        document.getElementById('calc-paste-drawer').classList.remove('open');
+        renderCalcRosters();
+        renderCalcEditors();
+        runCalcNow();
+        showToast(`Loaded ${calcState.myTeam.length} Pokémon into Live Calcdex!`);
+      } catch (err) {
+        showToast(`Error: ${err.message}`);
+      }
+    });
+
+    document.getElementById('calcdex-root').addEventListener('click', (e) => {
+      const slotBtn = e.target.closest('.roster-slot');
+      if (slotBtn) {
+        const side = slotBtn.dataset.side;
+        const idx = Number(slotBtn.dataset.idx);
+        if (side === 'my' && calcState.myTeam[idx]) {
+          calcState.myIdx = idx;
+          calcState.my = cloneMon(calcState.myTeam[idx]);
+        } else if (side === 'foe' && calcState.foeTeam[idx]) {
+          calcState.foeIdx = idx;
+          calcState.foe = cloneMon(calcState.foeTeam[idx]);
+        }
+        renderCalcRosters();
+        renderCalcEditors();
+        runCalcNow();
+        return;
+      }
+
+      const moveCard = e.target.closest('.calc-move-card[data-copy-desc]');
+      if (moveCard) {
+        copyText(moveCard.dataset.copyDesc, 'Copied Smogon calc!');
+        return;
+      }
+
+      const fieldBtn = e.target.closest('.pill-toggle[data-field]');
+      if (fieldBtn) {
+        const key = fieldBtn.dataset.field;
+        calcState.field[key] = !calcState.field[key];
+        fieldBtn.classList.toggle('on', calcState.field[key]);
+        scheduleCalc();
+        return;
+      }
+
+      const boostBtn = e.target.closest('button[data-boost-side]');
+      if (boostBtn) {
+        const side = boostBtn.dataset.boostSide;
+        const stat = boostBtn.dataset.boostStat;
+        const delta = Number(boostBtn.dataset.boostDelta);
+        const mon = side === 'my' ? calcState.my : calcState.foe;
+        if (!mon) return;
+        mon.boosts[stat] = Math.max(-6, Math.min(6, (mon.boosts[stat] || 0) + delta));
+        renderCalcEditors();
+        scheduleCalc();
+      }
+    });
+
+    document.getElementById('calc-weather').addEventListener('change', (e) => {
+      calcState.field.weather = e.target.value;
+      scheduleCalc();
+    });
+    document.getElementById('calc-terrain').addEventListener('change', (e) => {
+      calcState.field.terrain = e.target.value;
+      scheduleCalc();
+    });
+
+    document.getElementById('calcdex-root').addEventListener('input', (e) => {
+      const target = e.target;
+      const side = target.dataset?.side;
+      if (!side) return;
+      const mon = side === 'my' ? calcState.my : calcState.foe;
+      if (!mon) return;
+
+      if (target.dataset.prop) {
+        const prop = target.dataset.prop;
+        mon[prop] = prop === 'hpPct' ? Number(target.value) : target.value;
+        if (prop === 'hpPct') {
+          const lbl = document.getElementById(`hp-label-${side}`);
+          if (lbl) lbl.textContent = `${mon.hpPct}%`;
+        }
+        scheduleCalc();
+      } else if (target.dataset.moveIdx !== undefined) {
+        mon.moves[Number(target.dataset.moveIdx)] = target.value;
+        scheduleCalc();
+      } else if (target.dataset.ev) {
+        mon.evs[target.dataset.ev] = Number(target.value) || 0;
+        scheduleCalc();
+      }
+    });
+
+    refreshData();
+    setInterval(pollStatus, 10000);
+    setInterval(syncLiveBattleToCalc, 3000);
+  </script>
+</body>
+</html>

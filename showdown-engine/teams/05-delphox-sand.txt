@@ -1,0 +1,53 @@
+Delphox @ Delphoxite
+Ability: Blaze
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Nasty Plot
+- Flamethrower
+- Psyshock
+- Grass Knot
+
+Tyranitar @ Smooth Rock
+Ability: Sand Stream
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Stealth Rock
+- Knock Off
+- Stone Edge
+- Thunder Wave
+
+Excadrill @ Air Balloon
+Ability: Sand Rush
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Earthquake
+- Iron Head
+- Rapid Spin
+
+Clefable @ Leftovers
+Ability: Magic Guard
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Moonblast
+- Wish
+- Protect
+- Calm Mind
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Volt Switch
+- Hydro Pump
+- Will-O-Wisp
+- Pain Split
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Make It Rain
+- Shadow Ball
+- Trick
+- Focus Blast

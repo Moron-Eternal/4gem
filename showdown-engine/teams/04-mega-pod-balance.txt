@@ -1,0 +1,53 @@
+Golisopod @ Golisopite
+Ability: Emergency Exit
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- First Impression
+- Liquidation
+- Leech Life
+- Knock Off
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Stealth Rock
+- Spikes
+- Earthquake
+- Whirlwind
+
+Dragapult @ Heavy-Duty Boots
+Ability: Infiltrator
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Will-O-Wisp
+- U-turn
+
+Toxapex @ Heavy-Duty Boots
+Ability: Regenerator
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Scald
+- Toxic
+- Haze
+- Recover
+
+Tornadus-Therian @ Heavy-Duty Boots
+Ability: Regenerator
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Bleakwind Storm
+- Heat Wave
+- Knock Off
+- U-turn
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Calm Mind
+- Moonblast
+- Thunderbolt
+- Psyshock

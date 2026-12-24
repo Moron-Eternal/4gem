@@ -1,0 +1,74 @@
+{
+  "teams": [
+    {
+      "id": "01-champions-natdex-balance",
+      "squadNumber": 1,
+      "name": "Champions NatDex Balance",
+      "format": "gen9championsnationaldex",
+      "file": "01-champions-natdex-balance.txt"
+    },
+    {
+      "id": "02-absol-z-voltturn",
+      "squadNumber": 2,
+      "name": "Absol-Z VoltTurn",
+      "format": "gen9championsnationaldex",
+      "file": "02-absol-z-voltturn.txt"
+    },
+    {
+      "id": "03-zard-y-sun",
+      "squadNumber": 3,
+      "name": "Zard-Y Sun",
+      "format": "gen9championsnationaldex",
+      "file": "03-zard-y-sun.txt"
+    },
+    {
+      "id": "04-mega-pod-balance",
+      "squadNumber": 4,
+      "name": "Mega Pod Balance",
+      "format": "gen9championsnationaldex",
+      "file": "04-mega-pod-balance.txt"
+    },
+    {
+      "id": "05-delphox-sand",
+      "squadNumber": 5,
+      "name": "Delphox Sand",
+      "format": "gen9championsnationaldex",
+      "file": "05-delphox-sand.txt"
+    },
+    {
+      "id": "06-froslass-snow-veil",
+      "squadNumber": 6,
+      "name": "Froslass Snow Veil",
+      "format": "gen9championsnationaldex",
+      "file": "06-froslass-snow-veil.txt"
+    },
+    {
+      "id": "07-lopunny-koko-voltturn",
+      "squadNumber": 7,
+      "name": "Lopunny Koko VoltTurn",
+      "format": "gen9championsnationaldex",
+      "file": "07-lopunny-koko-voltturn.txt"
+    },
+    {
+      "id": "08-diancie-terapagos-bo",
+      "squadNumber": 8,
+      "name": "Diancie Terapagos BO",
+      "format": "gen9championsnationaldex",
+      "file": "08-diancie-terapagos-bo.txt"
+    },
+    {
+      "id": "09-scizor-kyurem-voltturn",
+      "squadNumber": 9,
+      "name": "Scizor Kyurem VoltTurn",
+      "format": "gen9championsnationaldex",
+      "file": "09-scizor-kyurem-voltturn.txt"
+    },
+    {
+      "id": "ubers-01-nd-ubers-offense",
+      "squadNumber": 1,
+      "name": "ND Ubers Offense",
+      "format": "gen9nationaldexubers",
+      "file": "ubers-01-nd-ubers-offense.txt"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "tips": [
+    {
+      "id": "protect-setters",
+      "category": "Field Control",
+      "title": "Protect your Weather & Terrain setters on Turn 1",
+      "detail": "In Game 15, Indeedee-F stayed in against lead Cinderace and took a Turn 1 Libero U-turn OHKO, which let Tapu Fini erase Psychic Terrain permanently. Against fast U-turn/Knock Off leads, pivot to Alomomola or Zamazenta-Crowned first so Indeedee-F stays healthy for a mid-game Healing Wish reset (just like your winning Game 12 line!)."
+    },
+    {
+      "id": "pelipper-sr-threshold",
+      "category": "Hazard Management",
+      "title": "Keep Damp Rock Pelipper above 25% HP vs Stealth Rock",
+      "detail": "In Game 14, Pelipper U-turned out at 17% HP with Stealth Rock up, which meant it couldn't re-enter to reset Rain over Tyranitar's Sandstorm. When Pelipper drops below 40% vs Rocks, prioritize Roost or Defog with Corviknight before letting Sand lock in."
+    },
+    {
+      "id": "deny-setup-windows",
+      "category": "Momentum",
+      "title": "Punish bulky Calm Mind / Swords Dance turns immediately",
+      "detail": "When Tapu Fini clicked Calm Mind on Terapagos in Game 15, staying in with Thunderbolt let Fini snowball at +1 SpD. Switching straight into a Grass threat like Decidueye (or a physical wallbreaker) on the Calm Mind turn forces Fini out while keeping Terapagos's Tera Shell intact at 100%."
+    },
+    {
+      "id": "speed-tiers",
+      "category": "Matchup Knowledge",
+      "title": "Track Champions Mega speed tiers before committing",
+      "detail": "Champions Megas jump way past standard Gen 9 speed benchmarks — Delphox-Mega hits 403 Speed (outspeeding 350-Spe Metagross-Mega in Game 14), and Garchomp-Mega-Z & Absol-Mega-Z sit at base 151. Always check whether you need priority (Bullet Punch / Grassy Glide) or a defensive pivot before staying in."
+    },
+    {
+      "id": "keep-doing-great",
+      "category": "What You're Crushing",
+      "title": "Keep leaning into your creative win-condition cores",
+      "detail": "Your best wins (Game 4 Solgaleo/Ursaluna/Grimmsnarl, Game 9 +6 Iron Defense Roar Zamazenta, and Game 12 Indeedee-F Healing Wish → Zamazenta-Crowned) came from identifying a single unstoppable win-con and preserving support pieces specifically to enable it. That macro gameplan is legitimately tough to beat!"
+    }
+  ],
+  "matches": [
+    {
+      "gameNumber": 19,
+      "roomId": "battle-gen9championsnationaldex-2733634887-m1ww1qw1f45ixdtapswv72k9c5o3rqapw",
+      "date": "2026-12-24",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "06-froslass-snow-veil",
+      "ourTeamName": "Froslass Snow Veil",
+      "opponentTeam": [
+        "Basculegion",
+        "Pelipper",
+        "Archaludon",
+        "Ferrothorn",
+        "Golisopod",
+        "Beartic"
+      ],
+      "winner": "hopintherobot",
+      "score": "1–2 (forfeit)",
+      "turns": 24,
+      "summary": "Awesome Rain rematch win for hopintherobot! Ferrothorn's crit Explosion stopped Dragonite's sweep dead at +1/+1, Beartic forced tough lines with Earthquake, and Pelipper's late Rain reset set up Basculegion to sweep Froslass-Mega and Zamazenta (with a clutch Waterfall flinch on Turn 23).",
+      "tip": "Great adaptation from Game #18! Pivoting Pelipper into Baxcalibur's Earthquake and using Explosion Ferrothorn to deny setup sweepers completely swung momentum in your favor."
+    },
+    {
+      "gameNumber": 18,
+      "roomId": "battle-gen9championsnationaldex-2732978276-4ubdlwa417f6udigqt4rs24uimvat5fpw",
+      "date": "2026-12-22",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "06-froslass-snow-veil",
+      "ourTeamName": "Froslass Snow Veil",
+      "opponentTeam": [
+        "Basculegion",
+        "Pelipper",
+        "Archaludon",
+        "Ferrothorn",
+        "Golisopod",
+        "Beartic"
+      ],
+      "winner": "SimonCingus",
+      "score": "3–0",
+      "turns": 24,
+      "summary": "Snow vs Rain weather war! Dragonite grabbed two Dragon Dances (the first on Basculegion's Phantom Force turn, the second on Archaludon switching in) to OHKO Archaludon and Basculegion; Froslass-Mega reset Snow to dodge Hurricane and tank First Impression before Zamazenta cleaned up Beartic and Pelipper.",
+      "tip": "Avoid locking into two-turn moves like Phantom Force against setup sweepers (Dragonite got a free Multiscale Dragon Dance on Turn 8), and try switching Pelipper in with Damp Rock or using Hurricane/U-turn before Dragonite reaches +2/+2."
+    },
+    {
+      "gameNumber": 17,
+      "roomId": "battle-gen9championsnationaldex-2732960635-cll3kijl00glx0pq1nsd0j2135j50ckpw",
+      "date": "2026-12-22",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "04-mega-pod-balance",
+      "ourTeamName": "Mega Pod Balance",
+      "opponentTeam": [
+        "Solgaleo",
+        "Ursaluna",
+        "Moltres",
+        "Alomomola",
+        "Garchomp",
+        "Grimmsnarl"
+      ],
+      "winner": "SimonCingus",
+      "score": "4–0",
+      "turns": 59,
+      "summary": "59-turn balance grind! Toxapex spread Toxic onto Garchomp-Mega-Z, Alomomola, Moltres, and Grimmsnarl; Golisopod-Mega sniped Moltres with Tough Claws Liquidation on a Wish pass before it could heal, and permanent Spikes closed out Solgaleo, Ursaluna, and Grimmsnarl.",
+      "tip": "Watch entry hazards before Wish-passing to low-HP teammates (Solgaleo at 7% fainted to Spikes before Wish triggered), and be careful Flip Turning Moltres into a slower heavy hitter like Golisopod-Mega before Wish lands."
+    },
+    {
+      "gameNumber": 16,
+      "roomId": "battle-gen9championsnationaldex-2732664293-cur9sgo6tw84u0xdlaptsawwgo55hv9pw",
+      "date": "2026-12-22",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "05-delphox-sand",
+      "ourTeamName": "Delphox Sand",
+      "opponentTeam": [
+        "Indeedee-F",
+        "Terapagos",
+        "Alomomola",
+        "Alakazam",
+        "Zamazenta-*",
+        "Decidueye"
+      ],
+      "winner": "SimonCingus",
+      "score": "6–6 (forfeit)",
+      "turns": 6,
+      "summary": "Completed in 6 turns (6–6 (forfeit)). SimonCingus won the battle.",
+      "tip": "Auto-logged live from Showdown — ask Gem in chat for a full turn-by-turn breakdown and custom coaching tip!"
+    },
+    {
+      "gameNumber": 15,
+      "date": "2026-12-21",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "02-absol-z-voltturn",
+      "ourTeamName": "Absol-Z VoltTurn",
+      "opponentTeam": [
+        "Indeedee-F",
+        "Terapagos",
+        "Alomomola",
+        "Alakazam",
+        "Zamazenta-Crowned",
+        "Decidueye"
+      ],
+      "winner": "SimonCingus",
+      "score": "6–4 (forfeit)",
+      "turns": 5,
+      "summary": "Cinderace's Turn 1 Libero U-turn OHKO'd Indeedee-F and pivoted straight into Tapu Fini to clear Psychic Terrain. Tapu Fini then Calm Minded on Terapagos and broke through Tera Shell to KO it on Turn 5.",
+      "tip": "Switch Indeedee-F out of Cinderace on Turn 1 (Alomomola eats U-turn easily), and pivot Decidueye into Tapu Fini's Calm Mind so Terapagos keeps Tera Shell."
+    },
+    {
+      "gameNumber": 14,
+      "date": "2026-12-21",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "05-delphox-sand",
+      "ourTeamName": "Delphox Sand",
+      "opponentTeam": [
+        "Archaludon",
+        "Metagross-Mega",
+        "Rillaboom",
+        "Pelipper",
+        "Great Tusk",
+        "Corviknight"
+      ],
+      "winner": "SimonCingus",
+      "score": "3–0",
+      "turns": 19,
+      "summary": "Choice Band Rillaboom opened with a Turn 1 Wood Hammer crit OHKO on Clefable, but Rotom-Wash survived Great Tusk's Megahorn on 17% to fire back a Rain Hydro Pump OHKO. Tyranitar set Rocks and Stone Edged Pelipper to 17%, locking in Sandstorm for Delphox-Mega (OHKOing Metagross-Mega) and Sand Rush Excadrill to close.",
+      "tip": "Once Pelipper dropped to 17% with Stealth Rock up, Rain couldn't be reset. Also remember Delphox-Mega (403 Spe) outspeeds Metagross-Mega (350 Spe) — pivoting Archaludon on Flamethrower preserves Metagross."
+    },
+    {
+      "gameNumber": 13,
+      "date": "2026-12-19",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "08-diancie-terapagos-bo",
+      "ourTeamName": "Diancie Terapagos BO",
+      "opponentTeam": [
+        "Regieleki",
+        "Greninja-Mega",
+        "Rillaboom",
+        "Pelipper",
+        "Iron Treads",
+        "Ogerpon-Teal"
+      ],
+      "winner": "Paused",
+      "score": "6–3 (paused Turn 23)",
+      "turns": 23,
+      "summary": "Stealth Rock wore down Damp Rock Pelipper and Greninja-Mega while Diancie-Mega outsped and KO'd Iron Treads (after Booster Energy was burned) and Gastrodon forced Regieleki to Explode. Paused at Turn 23 after Moltres U-turned Ogerpon-Teal out.",
+      "tip": "Save Booster Energy on Iron Treads until you're ready to sweep or guarantee a key Rapid Spin — switching it in early and out immediately forfeits the one-time Speed boost."
+    },
+    {
+      "gameNumber": 12,
+      "date": "2026-12-19",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "09-scizor-kyurem-voltturn",
+      "ourTeamName": "Scizor Kyurem VoltTurn",
+      "opponentTeam": [
+        "Indeedee-F",
+        "Terapagos",
+        "Alomomola",
+        "Alakazam",
+        "Zamazenta-Crowned",
+        "Decidueye"
+      ],
+      "winner": "hopintherobot",
+      "score": "0–5",
+      "turns": 31,
+      "summary": "Zamazenta-Crowned put on a clinic — critting Gouging Fire with Body Press, surviving Sandy Shocks's Earth Power on 1%, getting a clutch full Healing Wish reset from Indeedee-F while re-setting Psychic Terrain to block Scizor-Mega's Bullet Punch, and surviving again on 1% to close it out.",
+      "tip": "Textbook macro play! Saving Indeedee-F specifically to re-set Psychic Terrain + Healing Wish onto Zamazenta-Crowned completely shut down Scizor-Mega's comeback window."
+    },
+    {
+      "gameNumber": 11,
+      "date": "2026-12-19",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "08-diancie-terapagos-bo",
+      "ourTeamName": "Diancie Terapagos BO",
+      "opponentTeam": [
+        "Opponent Squad #11"
+      ],
+      "winner": "SimonCingus",
+      "score": "5–0",
+      "turns": 33,
+      "summary": "Diancie-Mega's Magic Bounce and Gastrodon/Moltres defensive pivoting controlled hazards and tempo through a 33-turn game, setting up Weavile and Terapagos to clean up.",
+      "tip": "Against Magic Bounce teams (Diancie-Mega / Hatterene), use double-switches or strong attacks on the predicted Bounce switch-in rather than clicking Stealth Rock directly."
+    },
+    {
+      "gameNumber": 10,
+      "date": "2026-12-18",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "07-lopunny-koko-voltturn",
+      "ourTeamName": "Lopunny Koko VoltTurn",
+      "opponentTeam": [
+        "Opponent Squad #10"
+      ],
+      "winner": "SimonCingus",
+      "score": "3–0",
+      "turns": 22,
+      "summary": "Lopunny-Mega and Tapu Koko kept relentless VoltTurn momentum with Pecharunt's Parting Shot and Clodsire's Unaware walling setup attempts.",
+      "tip": "Against heavy VoltTurn cores, try to punish the pivot turn with Stealth Rock/Spikes or a Rocky Helmet / contact punisher so every U-turn costs them real HP."
+    },
+    {
+      "gameNumber": 9,
+      "date": "2026-12-18",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "06-froslass-snow-veil",
+      "ourTeamName": "Froslass Snow Veil",
+      "opponentTeam": [
+        "Zamazenta (+6 Iron Defense / Roar) Core"
+      ],
+      "winner": "hopintherobot",
+      "score": "0–5",
+      "turns": 17,
+      "summary": "Your Iron Defense + Roar Zamazenta completely dismantled Froslass Snow Veil, phazing out setup attempts and sweeping 5–0 by Turn 17.",
+      "tip": "Awesome tech — pairing Iron Defense + Body Press with Roar beats rival setup sweepers and phazes through Aurora Veil screens."
+    },
+    {
+      "gameNumber": 8,
+      "date": "2026-12-18",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "05-delphox-sand",
+      "ourTeamName": "Delphox Sand",
+      "opponentTeam": [
+        "Adjusted Squad #7"
+      ],
+      "winner": "SimonCingus",
+      "score": "2–1 (forfeit)",
+      "turns": 34,
+      "summary": "Down 3–6 early, Delphox Sand mounted a huge comeback with Clefable/Rotom-Wash stabilization and Sand Rush Excadrill turning the endgame around.",
+      "tip": "When ahead 6–3 against Sand, focus on trading off your less-useful mons to burn Tyranitar's Sand turns rather than letting Excadrill or Delphox-Mega get free entry."
+    },
+    {
+      "gameNumber": 7,
+      "date": "2026-12-18",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "05-delphox-sand",
+      "ourTeamName": "Delphox Sand",
+      "opponentTeam": [
+        "Choice Band Rock Head Arcanine-Hisui Core"
+      ],
+      "winner": "SimonCingus",
+      "score": "1–0",
+      "turns": 34,
+      "summary": "An all-time nail-biter — Choice Band Rock Head Arcanine-Hisui tore through most of the squad before running out of Head Smash PP on Turn 34 and fainting to Struggle!",
+      "tip": "Watch Head Smash's 8 PP when locked in with Choice Band — switching out once or twice early against resists/Protect saves those crucial last 2 hits for the endgame."
+    },
+    {
+      "gameNumber": 6,
+      "date": "2026-12-16",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "04-mega-pod-balance",
+      "ourTeamName": "Mega Pod Balance",
+      "opponentTeam": [
+        "Opponent Squad #6"
+      ],
+      "winner": "SimonCingus",
+      "score": "5–0",
+      "turns": 37,
+      "summary": "Golisopod-Mega's First Impression and Ting-Lu's hazard stacking ground down switches over 37 turns, letting Iron Valiant and Dragapult clean up.",
+      "tip": "Against Ting-Lu hazard stack, keep your hazard remover healthy and pressure Ting-Lu with special Water/Grass/Fighting hits before it stacks 3 layers."
+    },
+    {
+      "gameNumber": 5,
+      "date": "2026-12-16",
+      "format": "gen9nationaldexubers",
+      "ourTeamId": "ubers-01-nd-ubers-offense",
+      "ourTeamName": "ND Ubers Offense",
+      "opponentTeam": [
+        "ND Ubers Squad"
+      ],
+      "winner": "SimonCingus",
+      "score": "4–0",
+      "turns": 40,
+      "summary": "Our National Dex Ubers detour! Primal Groudon, Ho-Oh, Arceus-Dark, and Coil Zygarde played a long 40-turn positioning battle before breaking through late.",
+      "tip": "In ND Ubers, status (Glare/Will-O-Wisp/Sacred Fire burn) decides long games — keeping a status absorber or Ho-Oh/Arceus healthy is huge."
+    },
+    {
+      "gameNumber": 4,
+      "date": "2026-12-16",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "03-zard-y-sun",
+      "ourTeamName": "Zard-Y Sun",
+      "opponentTeam": [
+        "Opponent Squad #4"
+      ],
+      "winner": "SimonCingus",
+      "score": "6–0",
+      "turns": 16,
+      "summary": "Charizard-Mega-Y's Drought Weather Ball + Protosynthesis Raging Bolt & Roaring Moon snowballed fast for a 16-turn sweep.",
+      "tip": "Against Zard-Y Sun, Stealth Rock is public enemy #1 — getting Rocks up cuts Zard-Y in half every entry and breaks its wallbreaking momentum."
+    },
+    {
+      "gameNumber": 3,
+      "date": "2026-12-16",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "01-champions-natdex-balance",
+      "ourTeamName": "Champions NatDex Balance",
+      "opponentTeam": [
+        "Solgaleo",
+        "Ursaluna",
+        "Moltres",
+        "Alomomola",
+        "Garchomp-Mega-Z",
+        "Grimmsnarl"
+      ],
+      "winner": "hopintherobot",
+      "score": "0–1",
+      "turns": 38,
+      "summary": "Super close 38-turn classic! Your Grimmsnarl screens + Ursaluna/Solgaleo/Alomomola core edged out Champions NatDex Balance in a down-to-the-wire 1–0 finish.",
+      "tip": "Great patience on the 38-turn endgame — using Alomomola Wishes to keep Ursaluna and Solgaleo out of Kingambit Sucker Punch range won the match."
+    },
+    {
+      "gameNumber": 2,
+      "date": "2026-12-14",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "02-absol-z-voltturn",
+      "ourTeamName": "Absol-Z VoltTurn",
+      "opponentTeam": [
+        "Opponent Squad #2"
+      ],
+      "winner": "SimonCingus",
+      "score": "5–0",
+      "turns": 22,
+      "summary": "Absol-Mega-Z (Sharpness + 151 Spe) paired with Zapdos/Landorus-T VoltTurn controlled pace from start to finish.",
+      "tip": "Watch Absol-Mega-Z's Sharpness-boosted Night Slash/Shadow Claw — fast Fairy types or bulky Steels that don't fold to Dark/Ghost are your safest checks."
+    },
+    {
+      "gameNumber": 1,
+      "date": "2026-12-14",
+      "format": "gen9championsnationaldex",
+      "ourTeamId": "01-champions-natdex-balance",
+      "ourTeamName": "Champions NatDex Balance",
+      "opponentTeam": [
+        "Opponent Squad #1"
+      ],
+      "winner": "SimonCingus",
+      "score": "6–3 (forfeit)",
+      "turns": 25,
+      "summary": "Our very first Champions Nat Dex match — Garchomp-Mega-Z, Ogerpon-Wellspring, and the Regenerator core (Alomomola + Slowking-Galar) took control by Turn 25.",
+      "tip": "Breaking double-Regenerator cores works best with hazards + Knock Off or a setup sweeper that can 2HKO both walls."
+    }
+  ]
+}

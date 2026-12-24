@@ -1,0 +1,53 @@
+Scizor @ Scizorite
+Ability: Technician
+EVs: 32 HP / 22 Atk / 12 Def
+Adamant Nature
+- Swords Dance
+- Bullet Punch
+- U-turn
+- Roost
+
+Primarina @ Assault Vest
+Ability: Torrent
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Surf
+- Moonblast
+- Ice Beam
+- Flip Turn
+
+Gouging Fire @ Heavy-Duty Boots
+Ability: Protosynthesis
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Dance
+- Heat Crash
+- Dragon Claw
+- Earthquake
+
+Sandy Shocks @ Heavy-Duty Boots
+Ability: Protosynthesis
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Stealth Rock
+- Volt Switch
+- Earth Power
+- Power Gem
+
+Mandibuzz @ Heavy-Duty Boots
+Ability: Overcoat
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Defog
+- Foul Play
+- U-turn
+- Roost
+
+Kyurem @ Heavy-Duty Boots
+Ability: Pressure
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Freeze-Dry
+- Ice Beam
+- Earth Power
+- Draco Meteor

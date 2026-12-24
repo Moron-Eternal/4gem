@@ -1,0 +1,53 @@
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Scale Shot
+- Earthquake
+- Fire Fang
+
+Ogerpon-Wellspring @ Wellspring Mask
+Ability: Water Absorb
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Ivy Cudgel
+- Horn Leech
+- Knock Off
+
+Kingambit @ Black Glasses
+Ability: Supreme Overlord
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+
+Great Tusk @ Heavy-Duty Boots
+Ability: Protosynthesis
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Headlong Rush
+- Ice Spinner
+- Rapid Spin
+- Close Combat
+
+Alomomola @ Heavy-Duty Boots
+Ability: Regenerator
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Flip Turn
+- Wish
+- Protect
+- Scald
+
+Slowking-Galar @ Assault Vest
+Ability: Regenerator
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Future Sight
+- Sludge Bomb
+- Flamethrower
+- Ice Beam

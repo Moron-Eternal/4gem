@@ -1,0 +1,8 @@
+{
+  "name": "showdown-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@smogon/calc": "^0.12.0"
+  }
+}

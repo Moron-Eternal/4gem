@@ -1,0 +1,53 @@
+Diancie @ Diancite
+Ability: Clear Body
+EVs: 2 Def / 32 SpA / 32 Spe
+Naive Nature
+- Protect
+- Moonblast
+- Diamond Storm
+- Earth Power
+
+Aegislash @ Leftovers
+Ability: Stance Change
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Moltres @ Heavy-Duty Boots
+Ability: Flame Body
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Flamethrower
+- Hurricane
+- U-turn
+- Roost
+
+Gastrodon @ Heavy-Duty Boots
+Ability: Storm Drain
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Stealth Rock
+- Earth Power
+- Clear Smog
+- Recover
+
+Weavile @ Heavy-Duty Boots
+Ability: Pressure
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Knock Off
+- Triple Axel
+- Ice Shard
+
+Terapagos @ Heavy-Duty Boots
+Ability: Tera Shift
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Rapid Spin
+- Tera Starstorm
+- Earth Power
+- Flamethrower

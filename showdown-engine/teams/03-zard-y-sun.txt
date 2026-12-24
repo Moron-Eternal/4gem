@@ -1,0 +1,53 @@
+Charizard @ Charizardite Y
+Ability: Blaze
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Weather Ball
+- Solar Beam
+- Scorching Sands
+- Roost
+
+Raging Bolt @ Leftovers
+Ability: Protosynthesis
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Calm Mind
+- Thunderclap
+- Thunderbolt
+- Dragon Pulse
+
+Roaring Moon @ Choice Band
+Ability: Protosynthesis
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Knock Off
+- Outrage
+- U-turn
+- Earthquake
+
+Hatterene @ Eject Button
+Ability: Magic Bounce
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Psychic Noise
+- Dazzling Gleam
+- Mystical Fire
+- Healing Wish
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Stealth Rock
+- Earthquake
+- Toxic
+- Protect
+
+Corviknight @ Rocky Helmet
+Ability: Pressure
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Defog
+- Brave Bird
+- U-turn
+- Roost
